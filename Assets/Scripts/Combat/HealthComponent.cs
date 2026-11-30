@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using static UnityEngine.Rendering.DebugUI;
 
-public class HealthComponent : MonoBehaviour, IDamageable, IHealable, IHealthProvider
+public class HealthComponent : MonoBehaviour, IHealthProvider
 {
     private float _currentHP;
     private float _lastMaxHP;
@@ -18,11 +18,8 @@ public class HealthComponent : MonoBehaviour, IDamageable, IHealable, IHealthPro
     public float MaxHP => _maxHPStat.Value;
     public bool IsAlive => _currentHP > 0;
 
-    public event Action<DamageEventArgs> OnDamaged;
     public event Action<HealEventArgs> OnHealed;
     public event Action<float, float> OnMaxHealthChanged;
-    public event Action<float, float> OnRevived;
-    public event Action<DamageContext> OnDied;
 
     private void Awake()
     {
@@ -52,36 +49,6 @@ public class HealthComponent : MonoBehaviour, IDamageable, IHealable, IHealthPro
         _currentHP = Mathf.Min(_currentHP, MaxHP);
         OnMaxHealthChanged?.Invoke(_currentHP, MaxHP);
     }
-    public void TakeDamage(DamageContext context)
-    {
-        if (!IsAlive) return;
-        //if (_filter != null && !_filter.CanTakeDamage(context)) return;
-
-        float takenDamage = 0;
-        Debug.Log($"[HealthComponent] TakeDamage");
-        foreach (var component in context.Components)
-        {
-            takenDamage += component.Amount;
-        }
-        Debug.Log($"[HealthComponent] {takenDamage}");
-        if (context.Target.TryGetComponent<IHaveStats>(out IHaveStats targetStats))
-        {
-            //takenDamage = Mathf.Max(0, context.BaseAmount - targetStats.Stats[StatType.Defense]);
-        }
-
-        _currentHP = Mathf.Max(_currentHP - takenDamage, 0f);
-
-        OnDamaged?.Invoke(new DamageEventArgs
-        {
-            CurrentHP = _currentHP,
-            MaxHP = MaxHP
-        });
-
-        if (_currentHP <= 0f)
-        {
-            OnDied?.Invoke(context);
-        }
-    }
 
     public void Heal(HealContext context)
     {
@@ -95,9 +62,23 @@ public class HealthComponent : MonoBehaviour, IDamageable, IHealable, IHealthPro
         });
     }
 
+    public float Reduce(float value, out bool killed)
+    {
+        var previous = _currentHP;
+        _currentHP = Math.Max(0, _currentHP - value);
+        
+        killed = _currentHP <= 0;
+        return previous - _currentHP;
+    }   
+    public float Restore(float value)
+    {
+        var previous = _currentHP;
+        _currentHP = Math.Min(_maxHPStat.Value, _currentHP + value);
+        return _currentHP - previous;
+    }
+
     public void Revival(float amount)
     {
         _currentHP = amount;
-        OnRevived?.Invoke(_currentHP, MaxHP);
     }
 }

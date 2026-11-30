@@ -9,30 +9,28 @@ public class Dummy : MonoBehaviour
     public bool IsValid { get; }
 
 
-    private IHealthProvider health;
-    private IHealable healable;
+    private ICombatSource combatSource;
 
     private EntityDrops drops;
 
     private void Awake()
     {
-        health = GetComponent<IHealthProvider>();
-        healable = GetComponent<IHealable>();
+        combatSource = GetComponent<ICombatSource>();
 
         drops = GetComponent<EntityDrops>();
     }
     private void OnEnable()
     {
-        health.OnDied += Die;
+        combatSource.OnDied += Die;
     }
     private void OnDisable()
     {
-        health.OnDied -= Die;
+        combatSource.OnDied -= Die;
     }
 
     private void Die(DamageContext context)
     {
-        healable.Heal(new HealContext(gameObject, healable.HealthProvider.MaxHP));
+        combatSource.Heal(new HealContext(gameObject, combatSource.HealthProvider.MaxHP));
     }
 
     public float GetFlatBonus(DamageType type) => 0f;

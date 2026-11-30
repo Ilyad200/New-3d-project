@@ -8,7 +8,7 @@ public class HPBar : MonoBehaviour
     [SerializeField] protected GameObject _parent;
 
 
-    protected IHealthProvider _healthProvider;
+    protected ICombatSource combatSource;
     protected float _maxWidth;
     [SerializeField] protected RectTransform _fillRect;
     [SerializeField] protected RectTransform _backFillRect;
@@ -23,32 +23,30 @@ public class HPBar : MonoBehaviour
     {
         if (_parent == null) _parent = transform.parent.gameObject;
 
-        _healthProvider = _parent.GetComponentInParent<IHealthProvider>();
+        combatSource = _parent.GetComponentInParent<ICombatSource>();
 
         _maxWidth = _fillRect.rect.width;
     }
     protected virtual void Start()
     {
-        visualHP = _healthProvider.MaxHP;
-    }
+        visualHP = combatSource.HealthProvider.MaxHP;
 
-    protected void OnEnable()
-    {
-        _healthProvider.OnDamaged += Damaging;
-        _healthProvider.OnHealed += Healing;
-        _healthProvider.OnMaxHealthChanged += HealthChange;
-        _healthProvider.OnRevived += Revived;
+        combatSource.OnDamaged += Damaging;
+        combatSource.OnHealed += Healing;
+        combatSource.HealthProvider.OnMaxHealthChanged += HealthChange;
+        combatSource.OnRevived += Revived;
     }
-    protected void OnDisable()
+    private void OnDestroy()
     {
-        _healthProvider.OnDamaged -= Damaging;
-        _healthProvider.OnHealed -= Healing;
-        _healthProvider.OnMaxHealthChanged -= HealthChange;
-        _healthProvider.OnRevived -= Revived;
+        combatSource.OnDamaged -= Damaging;
+        combatSource.OnHealed -= Healing;
+        combatSource.HealthProvider.OnMaxHealthChanged -= HealthChange;
+        combatSource.OnRevived -= Revived;
     }
 
     protected void Revived(float current, float max)
     {
+        Debug.Log($"[HPBar Revived] start");
         if (animationCoroutine != null) StopCoroutine(animationCoroutine);
         visualHP = current;
         float percent = current / max;

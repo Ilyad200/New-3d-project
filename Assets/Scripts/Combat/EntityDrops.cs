@@ -7,20 +7,20 @@ public class EntityDrops : MonoBehaviour
     [SerializeField] private List<DropEquipment> equipmentDropTable = new();
     [SerializeField] private GameObject pickupPrefab;
 
-    private IHealthProvider health;
+    private ICombatSource combatSource;
 
     private void Awake()
     {
-        health = GetComponent<IHealthProvider>();
+        combatSource = GetComponent<ICombatSource>();
     }
     private void OnEnable()
     {
-        if (health != null)
-            health.OnDied += DropItems;
+        if (combatSource != null)
+            combatSource.OnDied += DropItems;
     }
     private void OnDisable()
     {
-        health.OnDied -= DropItems;
+        combatSource.OnDied -= DropItems;
     }
     public void DropItems(DamageContext context)
     {

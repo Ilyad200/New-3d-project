@@ -23,7 +23,7 @@ MonoBehaviour:
       DamageType: 0
     value: 2
   - key:
-      StatType: 1
+      StatType: 0
       DamageType: 0
     value: 10
   _slot: 4

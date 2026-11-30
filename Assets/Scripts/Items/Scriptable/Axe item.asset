@@ -19,7 +19,7 @@ MonoBehaviour:
   _isStackable: 0
   _stats:
   - key:
-      StatType: 0
+      StatType: 1
       DamageType: 0
     value: 15
   _slot: 1

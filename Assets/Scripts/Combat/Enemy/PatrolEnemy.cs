@@ -19,7 +19,6 @@ public class PatrolEnemy : BaseEnemy
     [SerializeField] private float _waitingTime = 1f;
 
     private Vector3 _nextPatrolPoint;
-    private Coroutine _patrolRoutine;
     private DetectionTrigger _trigger;
     private EnemyState _currentState;
 
@@ -35,8 +34,12 @@ public class PatrolEnemy : BaseEnemy
     }
     private void OnDisable()
     {
-        _healthProvider.OnDied -= Die;
-        if (_patrolRoutine != null) StopCoroutine(_patrolRoutine);
+        combatSource.OnDied -= Die;
+        if (waitCoroutine != null)
+        {
+            StopCoroutine(waitCoroutine);
+            waitCoroutine = null;
+        }
     }
     public override void Revive(Spawner spawner)
     {
@@ -44,9 +47,9 @@ public class PatrolEnemy : BaseEnemy
 
         _target = null;
         _currentState = EnemyState.Patrol;
-        _healthProvider.OnDied += Die;
+        combatSource.OnDied += Die;
 
-        _trigger.Collider.radius = _stats.GetStatValue(StatType.DetectionRange);
+        _trigger.Collider.radius = combatSource.Stats.GetStatValue(StatType.DetectionRange);
     }
 
     private void FixedUpdate()
@@ -61,7 +64,7 @@ public class PatrolEnemy : BaseEnemy
                 _agent.SetDestination(_nextPatrolPoint);
                 break;
             case EnemyState.Chase:
-                if (Vector3.Distance(transform.position, _target.position) <= _stats.GetStatValue(StatType.AttackRange))
+                if (Vector3.Distance(transform.position, _target.position) <= combatSource.Stats.GetStatValue(StatType.AttackRange))
                 {
                     _agent.ResetPath();
                     Attack();
@@ -72,7 +75,7 @@ public class PatrolEnemy : BaseEnemy
                 }
                 break;
         }
-        if (_target != null && Vector3.Distance(transform.position, _target.position) > _stats.GetStatValue(StatType.DetectionRange) + _threshold)
+        if (_target != null && Vector3.Distance(transform.position, _target.position) > combatSource.Stats.GetStatValue(StatType.DetectionRange) + _threshold)
         {
             Patrol();
         }
@@ -81,17 +84,21 @@ public class PatrolEnemy : BaseEnemy
     {
         yield return new WaitForSeconds(_waitingTime);
         SetNewPatrolPoint();
+        waitCoroutine = null;
     }
     private void SetNewPatrolPoint()
     {
         Vector2 offset = Random.insideUnitCircle * _patrolRadius;
         _nextPatrolPoint = (_spawner != null ? _spawner.transform.position : transform.position) +
-                                new Vector3(offset.x, 0, offset.y);
+                                new Vector3(offset.x, _spawner != null ? _spawner.transform.position.y : transform.position.y, offset.y);
     }
     private void Chase(Transform target)
     {
         if (waitCoroutine != null)
+        {
             StopCoroutine(waitCoroutine);
+            waitCoroutine = null;
+        }
         _target = target;
         _currentState = EnemyState.Chase;
     }
@@ -105,16 +112,16 @@ public class PatrolEnemy : BaseEnemy
         if (!_canAttack) return;
 
         _canAttack = false;
-        var health = _target.GetComponent<IDamageable>();
-        var context = new DamageContext(gameObject, _target.GameObject());
-        context.AddComponent(gameObject, _stats.GetStatValue(StatType.Strength), DamageType.Physical);
-        health?.TakeDamage(context);
+        var targetCombatSource = _target.GetComponent<ICombatSource>();
+        var context = new DamageContext(combatSource, targetCombatSource);
+        context.AddComponent(gameObject, combatSource.Stats.GetStatValue(StatType.Strength), DamageType.Physical);
+        targetCombatSource?.TakeDamage(context);
 
         StartCoroutine(AttckReload());
     }
     private IEnumerator AttckReload()
     {
-        yield return new WaitForSeconds(_stats.GetStatValue(StatType.AttackSpeed));
+        yield return new WaitForSeconds(combatSource.Stats.GetStatValue(StatType.AttackSpeed));
         _canAttack = true;
     }
     private void Die(DamageContext context)
@@ -140,7 +147,7 @@ public class PatrolEnemy : BaseEnemy
         if (_spawner == null) return;
 
         Gizmos.color = Color.orange;
-        Gizmos.DrawWireSphere(transform.position, _stats.GetStatValue(StatType.DetectionRange));
+        Gizmos.DrawWireSphere(transform.position, combatSource.Stats.GetStatValue(StatType.DetectionRange));
 
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(_spawner.transform.position, _patrolRadius);

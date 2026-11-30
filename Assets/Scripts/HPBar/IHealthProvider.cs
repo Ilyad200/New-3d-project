@@ -6,14 +6,11 @@ public interface IHealthProvider
     float MaxHP { get; }
     float CurrentHP { get; }
     bool IsAlive { get; }
-    public event Action<DamageEventArgs> OnDamaged;
     public event Action<HealEventArgs> OnHealed;
     public event Action<float, float> OnMaxHealthChanged;
-    public event Action<float, float> OnRevived;
-    public event Action<DamageContext> OnDied;
 
-    void Restore(float value);
-    void Reduce(float value);
+    float Restore(float value);
+    float Reduce(float value, out bool killed);
 
     public void Revival(float amount);
 }

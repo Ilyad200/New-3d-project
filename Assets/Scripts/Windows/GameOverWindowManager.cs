@@ -7,7 +7,7 @@ using UnityEngine.Windows;
 
 public class GameOverWindowManager : MonoBehaviour
 {
-    private IHealthProvider _playerHealthProvider;
+    private ICombatSource _playerCompatSource;
     private PlayerInputs _playerInputs;
     [SerializeField] private TextMeshProUGUI _textMeshPro;
     [SerializeField] private string _defeatSoundName;
@@ -31,9 +31,9 @@ public class GameOverWindowManager : MonoBehaviour
         _playerInputs.Player.CheckToWin.Enable();
         _playerInputs.Player.CheckToWin.performed += WinHandle;
 
-        _playerHealthProvider = GameObject.FindGameObjectWithTag("Player").GetComponent<IHealthProvider>();
-        _playerHealthProvider.OnDied += PlayerDeathHandler;
-        _playerHealthProvider.OnRevived += PlayerReviveHandler;
+        _playerCompatSource = GameObject.FindGameObjectWithTag("Player").GetComponent<ICombatSource>();
+        _playerCompatSource.OnDied += PlayerDeathHandler;
+        _playerCompatSource.OnRevived += PlayerReviveHandler;
 
         _gameOverPanel.SetActive(false);
     }

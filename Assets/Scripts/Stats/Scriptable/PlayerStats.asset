@@ -16,11 +16,11 @@ MonoBehaviour:
   - key:
       StatType: 0
       DamageType: 0
-    value: 5
+    value: 100
   - key:
       StatType: 1
       DamageType: 0
-    value: 100
+    value: 5
   - key:
       StatType: 2
       DamageType: 0

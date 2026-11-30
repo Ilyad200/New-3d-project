@@ -8,23 +8,21 @@ public abstract class BaseEnemy : MonoBehaviour
     [SerializeField] protected string _deathSoundName;
     protected bool _canAttack = true;
 
-    protected IHealthProvider _healthProvider;
-    protected IHaveStats _stats;
+    protected ICombatSource combatSource;
 
     protected Spawner _spawner;
 
     protected virtual void Awake()
     {
         _agent = GetComponent<NavMeshAgent>();
-        _healthProvider = GetComponent<IHealthProvider>();
-        _stats = GetComponent<IHaveStats>();
+        combatSource = GetComponent<ICombatSource>();
     }
     public virtual void Revive(Spawner spawner)
     {
         _spawner = spawner;
 
-        _agent.speed = _stats.GetStatValue(StatType.Speed);
-        _healthProvider.Revival(_stats.GetStatValue(StatType.Health));
+        _agent.speed = combatSource.Stats.GetStatValue(StatType.Speed);
+        combatSource.Revive(combatSource.Stats.GetStatValue(StatType.Health));
 
         _canAttack = true;
     }

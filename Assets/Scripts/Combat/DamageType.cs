@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum DamageType2
+public enum DamageType
 {
     None = 0,
     Physical = 1,

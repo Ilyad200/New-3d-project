@@ -11,7 +11,7 @@ public class DamageComponent
     // Тег для специфической фильтрации (например, "DoT", "AoE")
     public DamageTags[] DamageTags { get; private set; }
 
-    public DamageComponent(GameObject source, float amount, DamageType type, bool isCrit = false, DamageModifier? modifiers = null, DamageTags[] damageTags = null)
+    public DamageComponent(GameObject source, float amount, DamageType type, bool isCrit = false, DamageModifier modifiers = null, DamageTags[] damageTags = null)
     {
         Source = source;
         Amount = amount;

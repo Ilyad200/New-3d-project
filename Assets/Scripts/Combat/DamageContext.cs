@@ -3,15 +3,13 @@ using UnityEngine;
 
 public class DamageContext
 {
-    public GameObject Attacker { get; private set; }
-    public GameObject Target { get; private set; }
-    public float BaseAmount { get; private set; }
-    public DamageModifier Modifiers { get; private set; }
+    public ICombatSource Attacker { get; private set; }
+    public ICombatSource Target { get; private set; }
 
     private List<DamageComponent> _components = new List<DamageComponent>();
     public IReadOnlyList<DamageComponent> Components => _components;
 
-    public DamageContext(GameObject attacker, GameObject target)
+    public DamageContext(ICombatSource attacker, ICombatSource target)
     {
         Attacker = attacker;
         Target = target;
@@ -24,7 +22,7 @@ public class DamageContext
     }
 
     // Удобный метод для быстрого добавления
-    public void AddComponent(GameObject source, float amount, DamageType type, bool isCrit = false, DamageModifier? modifiers = null, DamageTags[] damageTags = null)
+    public void AddComponent(GameObject source, float amount, DamageType type, bool isCrit = false, DamageModifier modifiers = null, DamageTags[] damageTags = null)
     {
         _components.Add(new DamageComponent(source, amount, type, isCrit, modifiers, damageTags));
     }

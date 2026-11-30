@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerAttack : MonoBehaviour
 {
-    private IHaveStats _stats;
+    private ICombatSource combatSource;
 
     private PlayerInputs _input;
     private Collider[] _hitBuffer;   // Кэш для OverlapSphereNonAlloc
@@ -35,8 +35,8 @@ public class PlayerAttack : MonoBehaviour
     }
     private void Start()
     {
-        _stats = GetComponent<IHaveStats>();
-        _damageArea.transform.localScale = _stats.GetStatValue(StatType.AttackRange) * 2 * Vector3.one;
+        combatSource = GetComponent<ICombatSource>();
+        _damageArea.transform.localScale = combatSource.Stats.GetStatValue(StatType.AttackRange) * 2 * Vector3.one;
     }
     private void OnEnable()
     {
@@ -60,26 +60,25 @@ public class PlayerAttack : MonoBehaviour
 
         int hitCount = Physics.OverlapSphereNonAlloc(
             transform.position,
-            _stats.GetStatValue(StatType.AttackRange),
+            combatSource.Stats.GetStatValue(StatType.AttackRange),
             _hitBuffer,
             ~0,
             QueryTriggerInteraction.Ignore
         );
         _processed.Clear();
-        DamageType damageType = _inventory.Equipments[EquipmentSlot.RightArm]?.Data.DamageType ?? DamageType.Physical;
 
+        var weapon = _inventory.Equipments[EquipmentSlot.RightArm]?.Data;
         for (int i = 0; i < hitCount; i++)
         {
             Collider col = _hitBuffer[i];
             if (col.transform.IsChildOf(transform)) continue;
 
-            if (col.TryGetComponent<IDamageable>(out var damageable))
+            if (col.TryGetComponent<ICombatSource>(out var damageable))
             {
                 if (!_processed.Add(damageable)) continue; // уже обработали этого получателя
 
-                DamageContext context = new DamageContext(gameObject, col.gameObject);
-                DamageType damageType = _inventory.Equipments[EquipmentSlot.RightArm]?.Data.DamageType ?? DamageType.Physical;
-                context.AddComponent(gameObject, _inventory.Equipments[EquipmentSlot.RightArm]?.Data.Stats[new StatId(StatType.Strength)] ?? _stats.Get(StatType.Damage), damageType);
+                DamageContext context = new DamageContext(combatSource, damageable);
+                context.AddComponent(gameObject, weapon ? weapon.Stats[new StatId(StatType.Strength)] : combatSource.Stats.GetStatValue(StatType.Strength), weapon ? weapon.DamageType : DamageType.Physical);
                 damageable.TakeDamage(context);
             }
         }
@@ -110,7 +109,7 @@ public class PlayerAttack : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = new Color(1, 0, 0, 0.8f);
-        Gizmos.DrawWireSphere(transform.position, _stats.GetStatValue(StatType.AttackRange));
+        Gizmos.DrawWireSphere(transform.position, combatSource.Stats.GetStatValue(StatType.AttackRange));
     }
 
     private void OnDestroy()
@@ -123,6 +122,6 @@ public class PlayerAttack : MonoBehaviour
     {
 
         Gizmos.color = Color.orange;
-        Gizmos.DrawWireSphere(transform.position, _stats.Get(StatType.AttackRange));
+        Gizmos.DrawWireSphere(transform.position, combatSource.Stats.GetStatValue(StatType.AttackRange));
     }
 }

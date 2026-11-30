@@ -17,8 +17,8 @@ public class ResourceNode : MonoBehaviour, IDamageFilter
 
     public bool CanTakeDamage(DamageComponent component) => component.DamageTags.Contains(_requiredType);
 
-    private void OnEnable() => GetComponent<HealthComponent>().OnDied += OnDied;
-    private void OnDisable() => GetComponent<HealthComponent>().OnDied -= OnDied;
+    //private void OnEnable() => GetComponent<HealthComponent>().OnDied += OnDied;
+    //private void OnDisable() => GetComponent<HealthComponent>().OnDied -= OnDied;
 
     private void OnDied(DamageContext ctx)
     {

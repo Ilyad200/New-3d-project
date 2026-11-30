@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.UI.GridLayoutGroup;
 
 public class Inventory : MonoBehaviour
 {
@@ -32,10 +33,8 @@ public class Inventory : MonoBehaviour
     {
         for (int i = 0; i < _capacity; i++)
             _slots.Add(new InventorySlot());
-    }
-    private void Start()
-    {
-        _owner = GetComponent<ICombatSource>();
+
+        _owner = GetComponentInParent<ICombatSource>();
     }
     private void OnEnable()
     {
@@ -91,6 +90,7 @@ public class Inventory : MonoBehaviour
 
     public void EquipItem(IEquipment equipment)
     {
+        Debug.Log($"[Inventory EquipItem] owner {(_owner == null ? "" : "not ")}null");
         if (_equipments.TryGetValue(equipment.Slot, out IEquipment curEquipment))
         {
             curEquipment?.Unequip(_owner);

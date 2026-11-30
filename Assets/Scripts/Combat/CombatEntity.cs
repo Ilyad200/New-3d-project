@@ -4,15 +4,20 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.tvOS;
 
 namespace Assets.Scripts.Combat
 {
-    public class CombatEntity : MonoBehaviour, ICombatSource, IDamageable, IHealable
+    public class CombatEntity : MonoBehaviour, ICombatSource
     {
         public IHealthProvider HealthProvider { get; private set; }
         public Faction Faction { get; private set; }
         public IHaveStats Stats { get; private set; }
-        public CombatProfile Profile { get; private set; }
+
+        public event Action<DamageEventArgs> OnDamaged;
+        public event Action<HealEventArgs> OnHealed;
+        public event Action<DamageContext> OnDied;
+        public event Action<float, float> OnRevived;
 
         private void Awake()
         {
@@ -26,12 +31,40 @@ namespace Assets.Scripts.Combat
             {
                 finalDamage += component.Amount;
             }
-            HealthProvider.Reduce(finalDamage);
+            HealthProvider.Reduce(finalDamage, out bool killed);
+            var previous = HealthProvider.CurrentHP;
+            DamageEventArgs args = new()
+            { 
+                PreviousHP = previous,
+                CurrentHP = HealthProvider.CurrentHP,
+                MaxHP = HealthProvider.MaxHP,
+                Context = context
+            };
+            OnDamaged?.Invoke(args);
+            if (killed)
+                OnDied?.Invoke(context);
         }
 
         public void Heal(HealContext context)
         {
+            var previous = HealthProvider.CurrentHP;
 
+            HealthProvider.Restore(context.BaseAmount);
+            HealEventArgs args = new()
+            {
+                PreviousHP = previous,
+                CurrentHP = HealthProvider.CurrentHP,
+                MaxHP = HealthProvider.MaxHP,
+                Context = context
+            };
+            OnHealed?.Invoke(args);
+        }
+
+        public void Revive(float amount)
+        {
+            Debug.Log($"[CombatEntity Revive] start");
+            HealthProvider.Revival(amount);
+            OnRevived?.Invoke(HealthProvider.CurrentHP, HealthProvider.MaxHP);
         }
     }
 }

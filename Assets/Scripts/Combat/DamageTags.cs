@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-public enum DamageTags2
+public enum DamageTags
 {
     CanCrit,
     CanBeBlocked,

@@ -1,18 +1,17 @@
+using System;
 using UnityEngine;
 
 public enum Faction { Player, Enemy, Neutral, Ally, Environment }
 
-public interface ICombatSource
+public interface ICombatSource : IDamageable, IHealable
 {
     Faction Faction { get; }
     IHealthProvider HealthProvider { get; }
     IHaveStats Stats { get; }
-    CombatProfile Profile { get; }
+    void Revive(float amount);
 
-    //bool IsValid { get; }
-
-    //// Базовые модификаторы (могут быть переопределены в наследниках)
-    //float GetFlatBonus(DamageType type);
-    //float GetMultiplier(DamageType type);
-    //float GetArmorPenetration(DamageType type);
+    event Action<DamageEventArgs> OnDamaged;
+    event Action<HealEventArgs> OnHealed;
+    event Action<DamageContext> OnDied;
+    event Action<float, float> OnRevived;
 }

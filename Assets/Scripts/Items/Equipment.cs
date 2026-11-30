@@ -21,7 +21,8 @@ public class Equipment : SimpleItem, IEquipment
     {
         _isEquipped = true;
 
-        var ownerStat = owner.GetComponent<IHaveStats>();
+        Debug.Log($"[Equipment Equip] owner {(owner == null ? "" : "not ")}null");
+        var ownerStat = owner.Stats;
         if (ownerStat == null) return;
 
         foreach (var stat in _equipmentData.Stats)
@@ -34,12 +35,12 @@ public class Equipment : SimpleItem, IEquipment
     {
         _isEquipped = false;
 
-        var ownerStat = owner.GetComponent<IHaveStats>();
+        var ownerStat = owner.Stats;
         if (ownerStat == null) return;
 
         foreach (var stat in _equipmentData.Stats)
         {
-            playerStats.GetStat(stat.Key.StatType, stat.Key.DamageType).RemoveAllFromSource(this);
+            ownerStat.GetStat(stat.Key.StatType, stat.Key.DamageType).RemoveAllFromSource(this);
         }
     }
 }
