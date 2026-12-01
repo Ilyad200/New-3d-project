@@ -30,9 +30,10 @@ namespace Assets.Scripts.Combat
             foreach (var component in context.Components)
             {
                 finalDamage += component.Amount;
+                Debug.Log($"[CombatEntity TakeDamage] damage: {component.Amount}; type: {component.Type}");
             }
-            HealthProvider.Reduce(finalDamage, out bool killed);
             var previous = HealthProvider.CurrentHP;
+            HealthProvider.Reduce(finalDamage, out bool killed);
             DamageEventArgs args = new()
             { 
                 PreviousHP = previous,

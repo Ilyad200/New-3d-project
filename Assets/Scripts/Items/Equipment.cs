@@ -21,7 +21,6 @@ public class Equipment : SimpleItem, IEquipment
     {
         _isEquipped = true;
 
-        Debug.Log($"[Equipment Equip] owner {(owner == null ? "" : "not ")}null");
         var ownerStat = owner.Stats;
         if (ownerStat == null) return;
 

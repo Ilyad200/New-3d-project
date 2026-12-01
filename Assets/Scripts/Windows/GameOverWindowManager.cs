@@ -61,12 +61,14 @@ public class GameOverWindowManager : MonoBehaviour
         _isMenuOpen = !_isMenuOpen;
         if (_isMenuOpen)
         {
+            Time.timeScale = 0;
             _textMeshPro.text = "GAME MENU";
             GameManager.GameStateUpdate(true);
             _gameOverPanel.SetActive(true);
         }
         else
         {
+            Time.timeScale = 1;
             GameManager.GameStateUpdate(false);
             _gameOverPanel.SetActive(false);
         }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -52,7 +53,7 @@ public class PlayerAttack : MonoBehaviour
     private void OnAttackPressed(InputAction.CallbackContext ctx)
     {
         StopAllCoroutines();
-        StartCoroutine(ShowDamageArea());
+        //StartCoroutine(ShowDamageArea());
 
         _animator.SetTrigger("StartAttack");
 
@@ -78,7 +79,14 @@ public class PlayerAttack : MonoBehaviour
                 if (!_processed.Add(damageable)) continue; // уже обработали этого получателя
 
                 DamageContext context = new DamageContext(combatSource, damageable);
-                context.AddComponent(gameObject, weapon ? weapon.Stats[new StatId(StatType.Strength)] : combatSource.Stats.GetStatValue(StatType.Strength), weapon ? weapon.DamageType : DamageType.Physical);
+                context.AddComponent(gameObject, combatSource.Stats.GetStatValue(StatType.Strength), DamageType.Physical);
+                if (weapon != null)
+                {
+                    foreach (var component in weapon.DamageComponents)
+                    {
+                        context.AddComponent(gameObject, component.Damage, component.Type);
+                    }
+                }
                 damageable.TakeDamage(context);
             }
         }
@@ -118,10 +126,10 @@ public class PlayerAttack : MonoBehaviour
         GameManager.OnInventoryUpdate -= GameStateChanged;
         GameManager.OnPlayerLiveStatusUpdate -= GameStateChanged;
     }
-    private void OnDrawGizmos()
-    {
+    //private void OnDrawGizmos()
+    //{
 
-        Gizmos.color = Color.orange;
-        Gizmos.DrawWireSphere(transform.position, combatSource.Stats.GetStatValue(StatType.AttackRange));
-    }
+    //    Gizmos.color = Color.orange;
+    //    Gizmos.DrawWireSphere(transform.position, combatSource.Stats.GetStatValue(StatType.AttackRange));
+    //}
 }

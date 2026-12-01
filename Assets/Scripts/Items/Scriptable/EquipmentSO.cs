@@ -5,9 +5,10 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Equipment", menuName = "Game/Items/Equipment")]
 public class EquipmentSO : SimpleItemSO
 {
+    [SerializeField] private List<ItemDamageComponent> _damageComponents;
+    [SerializeField] private DamageModifier _damageModifier;
     [SerializeField] private Dictionary<StatId, float> _stats;
     [SerializeField] private EquipmentSlot _slot;
-    [SerializeField] private DamageType _damageType;
     //public CombatModifiers modifiers;
 
     [Header("Модель в руке / на теле")]
@@ -20,9 +21,10 @@ public class EquipmentSO : SimpleItemSO
     [Tooltip("Override Controller с клипом атаки для этого оружия. Если не задан, используется анимация по умолчанию (кулаки).")]
     [SerializeField] private AnimatorOverrideController _attackOverride;
 
+    public List<ItemDamageComponent> DamageComponents => _damageComponents;
+    public DamageModifier DamageModifier => _damageModifier;
     public Dictionary<StatId, float> Stats => _stats;
     public EquipmentSlot Slot => _slot;
-    public DamageType DamageType => _damageType;
 
     public GameObject HeldPrefab => _heldPrefab;
     public Vector3 HeldPosition => _heldPosition;

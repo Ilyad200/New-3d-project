@@ -7,7 +7,6 @@ public class StatModifier
     public float Value;
 
     public object Source;
-    public SourceCategory category;
 
     public StatModifier(Guid id, ModifierType type, float value, object source)
     {

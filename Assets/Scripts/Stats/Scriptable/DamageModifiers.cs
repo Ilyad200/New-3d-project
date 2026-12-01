@@ -1,15 +1,22 @@
 using System;
-using UnityEngine;
 
-public class DamageModifier : ScriptableObject
+[Serializable]
+public struct DamageCondition
 {
-    public DamageType Type { get; }
-    public ModifierType ModifierType { get; }
-    public float Amount { get; }
-    public DamageModifier(DamageType type, ModifierType modifierType, float amount)
-    {
-        Type = type;
-        ModifierType = modifierType;
-        Amount = amount;
-    }
+    public DamageType Type;           // None = любой тип
+    public DamageTags RequiredTags;   // должны быть все
+    public DamageTags ExcludedTags;   // не должно быть ни одного
+
+    public bool Matches(DamageType type, DamageTags tags) =>
+        (Type == DamageType.None || Type == type)
+        && (tags & RequiredTags) == RequiredTags
+        && (tags & ExcludedTags) == 0;
+}
+
+[Serializable]
+public struct DamageModifier
+{
+    public DamageCondition Condition;
+    public ModifierType ModifierType;
+    public float Value;               // 0.2 = +20% для Percentage
 }

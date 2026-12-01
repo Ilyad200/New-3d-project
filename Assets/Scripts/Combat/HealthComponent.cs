@@ -50,18 +50,6 @@ public class HealthComponent : MonoBehaviour, IHealthProvider
         OnMaxHealthChanged?.Invoke(_currentHP, MaxHP);
     }
 
-    public void Heal(HealContext context)
-    {
-        if (!IsAlive) return;
-
-        _currentHP = Mathf.Min(_currentHP + context.BaseAmount, MaxHP);
-        OnHealed?.Invoke(new HealEventArgs
-        {
-            CurrentHP = _currentHP,
-            MaxHP = MaxHP
-        });
-    }
-
     public float Reduce(float value, out bool killed)
     {
         var previous = _currentHP;
