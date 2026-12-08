@@ -16,6 +16,7 @@ public struct DamageCondition
 [Serializable]
 public struct DamageModifier
 {
+    public object Source;
     public DamageCondition Condition;
     public ModifierType ModifierType;
     public float Value;               // 0.2 = +20% для Percentage

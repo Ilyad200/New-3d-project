@@ -15,7 +15,7 @@ public class Regenerate : MonoBehaviour
     {
         health = GetComponent<IHealthProvider>();
         healable = GetComponent<IHealable>();
-        regenStat = GetComponent<IHaveStats>().GetStat(StatType.Regeneration);
+        regenStat = GetComponent<ICombatSource>().Stats.GetStat(StatType.Regeneration);
     }
 
     private void Update()

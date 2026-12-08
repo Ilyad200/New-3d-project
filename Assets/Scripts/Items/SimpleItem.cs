@@ -12,8 +12,8 @@ public class SimpleItem : IItem
     public string Name => data.Name;
     public string Description => data.Description;
     public Sprite Icon => data.Icon;
-    public ItemType Type => ItemType.Material;
-    public bool IsStackable => data.IsStackable;
+    public virtual ItemType Type => ItemType.Material;
+    public virtual bool IsStackable => data.IsStackable;
 
     public SimpleItem(SimpleItemSO data)
     {

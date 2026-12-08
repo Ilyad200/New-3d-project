@@ -23,7 +23,7 @@ public class DamageContext
         _components.Add(component);
     }
     // Удобный метод для быстрого добавления
-    public void AddComponent(GameObject source, float amount, DamageType type, bool isCrit = false, DamageTags damageTags = DamageTags.None)
+    public void AddComponent(ISource source, float amount, DamageType type, bool isCrit = false, DamageTags damageTags = DamageTags.None)
     {
         _components.Add(new DamageComponent(source, amount, type, damageTags));
     }

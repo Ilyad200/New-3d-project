@@ -1,6 +1,6 @@
 public enum SourceCategory
 {
     CharacterBase,
-    Equipmant,
-
+    Equipment,
+    Stat
 }

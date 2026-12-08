@@ -5,9 +5,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Equipment", menuName = "Game/Items/Equipment")]
 public class EquipmentSO : SimpleItemSO
 {
-    [SerializeField] private List<ItemDamageComponent> _damageComponents;
-    [SerializeField] private DamageModifier _damageModifier;
-    [SerializeField] private Dictionary<StatId, float> _stats;
+    [SerializeField] private List<DamageComponent> _damageComponents;
+    [SerializeField] private List<DamageModifier> _damageModifier;
+    [SerializeField] private List<StatEntry> _stats;
     [SerializeField] private EquipmentSlot _slot;
     //public CombatModifiers modifiers;
 
@@ -21,9 +21,9 @@ public class EquipmentSO : SimpleItemSO
     [Tooltip("Override Controller с клипом атаки для этого оружия. Если не задан, используется анимация по умолчанию (кулаки).")]
     [SerializeField] private AnimatorOverrideController _attackOverride;
 
-    public List<ItemDamageComponent> DamageComponents => _damageComponents;
-    public DamageModifier DamageModifier => _damageModifier;
-    public Dictionary<StatId, float> Stats => _stats;
+    public List<DamageComponent> DamageComponents => _damageComponents;
+    public List<DamageModifier> DamageModifier => _damageModifier;
+    public List<StatEntry> Stats => _stats;
     public EquipmentSlot Slot => _slot;
 
     public GameObject HeldPrefab => _heldPrefab;
@@ -31,5 +31,5 @@ public class EquipmentSO : SimpleItemSO
     public Vector3 HeldEulerAngles => _heldEulerAngles;
     public Vector3 HeldScale => _heldScale;
 
-    public new bool IsStackable => false;
+    public override bool IsStackable => false;
 }

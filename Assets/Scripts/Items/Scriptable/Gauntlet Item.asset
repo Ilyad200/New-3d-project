@@ -17,13 +17,15 @@ MonoBehaviour:
   _description: 
   _icon: {fileID: 21300000, guid: d4f5634edede200468fc1ccf30e6f3a1, type: 3}
   _isStackable: 0
+  _damageComponents: []
+  _damageModifier: []
   _stats:
-  - key:
+  - StatId:
       StatType: 0
       DamageType: 0
-    value: 15
+    ModifierType: 0
+    Value: 15
   _slot: 6
-  _damageType: 0
   _heldPrefab: {fileID: 0}
   _heldPosition: {x: 0, y: 0, z: 0}
   _heldEulerAngles: {x: 0, y: 0, z: 0}

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Drop Pickaxe
   m_EditorClassIdentifier: Assembly-CSharp::DropEquipment
   _item: {fileID: 11400000, guid: 9956363f6e4ec6e41b443dfc16f89b37, type: 2}
-  _dropChance: 1
+  _dropChance: 0.1
   _minQuantity: 1
   _maxQuantity: 1

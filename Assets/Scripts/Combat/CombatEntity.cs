@@ -10,9 +10,18 @@ namespace Assets.Scripts.Combat
 {
     public class CombatEntity : MonoBehaviour, ICombatSource
     {
+        [SerializeField]
+        private DamageStats baseStats;
+
+        private readonly EntityStats _stats = new();
+        private readonly EntityDamageComponents _damageComponents = new();
+        private readonly EntityDamageModifiers _damageModifiers = new();
+
         public IHealthProvider HealthProvider { get; private set; }
         public Faction Faction { get; private set; }
-        public IHaveStats Stats { get; private set; }
+        public IHaveStats Stats => _stats;
+        public IHaveDamageComponents DamageComponents => _damageComponents;
+        public IHaveDamageModifiers DamageModifiers => _damageModifiers;
 
         public event Action<DamageEventArgs> OnDamaged;
         public event Action<HealEventArgs> OnHealed;
@@ -22,7 +31,15 @@ namespace Assets.Scripts.Combat
         private void Awake()
         {
             HealthProvider = GetComponent<IHealthProvider>();
-            Stats = GetComponent<IHaveStats>();
+
+            if (baseStats != null)
+            {
+                foreach (var kvp in baseStats.Stats)
+                {
+                    var stat = Stats.GetStat(kvp.StatId.StatType, kvp.StatId.DamageType);
+                    stat.AddModifier(baseStats, Guid.NewGuid(), ModifierType.Flat, kvp.Value);
+                }
+            }
         }
         public void TakeDamage(DamageContext context)
         {

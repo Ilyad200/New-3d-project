@@ -13,5 +13,5 @@ public class SimpleItemSO : ScriptableObject
     public string Name => _name;
     public string Description => _description;
     public Sprite Icon => _icon;
-    public bool IsStackable => _isStackable;
+    public virtual bool IsStackable => _isStackable;
 }

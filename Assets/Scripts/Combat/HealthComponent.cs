@@ -24,7 +24,7 @@ public class HealthComponent : MonoBehaviour, IHealthProvider
     private void Awake()
     {
         _filter = GetComponent<IDamageFilter>();
-        _maxHPStat = GetComponent<IHaveStats>().GetStat(StatType.Health);
+        _maxHPStat = GetComponent<ICombatSource>().Stats.GetStat(StatType.Health);
     }
     private void Start()
     {

@@ -79,13 +79,13 @@ public class PlayerAttack : MonoBehaviour
                 if (!_processed.Add(damageable)) continue; // уже обработали этого получателя
 
                 DamageContext context = new DamageContext(combatSource, damageable);
-                context.AddComponent(gameObject, combatSource.Stats.GetStatValue(StatType.Strength), DamageType.Physical);
-                if (weapon != null)
+                foreach (var component in combatSource.DamageComponents.GetAll())
                 {
-                    foreach (var component in weapon.DamageComponents)
-                    {
-                        context.AddComponent(gameObject, component.Damage, component.Type);
-                    }
+                    context.AddComponent(component);
+                }
+                foreach (var modifier in combatSource.DamageModifiers.GetAll())
+                {
+                    context.AddModifier(modifier);
                 }
                 damageable.TakeDamage(context);
             }

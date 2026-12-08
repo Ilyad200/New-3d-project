@@ -114,7 +114,14 @@ public class PatrolEnemy : BaseEnemy
         _canAttack = false;
         var targetCombatSource = _target.GetComponent<ICombatSource>();
         var context = new DamageContext(combatSource, targetCombatSource);
-        context.AddComponent(gameObject, combatSource.Stats.GetStatValue(StatType.Strength), DamageType.Physical);
+        foreach (var component in combatSource.DamageComponents.GetAll())
+        {
+            context.AddComponent(component);
+        }
+        foreach (var modifier in combatSource.DamageModifiers.GetAll())
+        {
+            context.AddModifier(modifier);
+        }
         targetCombatSource?.TakeDamage(context);
 
         StartCoroutine(AttckReload());

@@ -13,19 +13,23 @@ MonoBehaviour:
   m_Name: PlayerStats
   m_EditorClassIdentifier: Assembly-CSharp::DamageStats
   Stats:
-  - key:
+  - StatId:
       StatType: 0
       DamageType: 0
-    value: 100
-  - key:
+    ModifierType: 0
+    Value: 100
+  - StatId:
       StatType: 1
       DamageType: 0
-    value: 5
-  - key:
+    ModifierType: 0
+    Value: 5
+  - StatId:
       StatType: 2
       DamageType: 0
-    value: 5
-  - key:
+    ModifierType: 0
+    Value: 5
+  - StatId:
       StatType: 3
       DamageType: 0
-    value: 5
+    ModifierType: 0
+    Value: 5

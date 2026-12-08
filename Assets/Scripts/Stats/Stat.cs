@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using UnityEditor.Rendering.Universal.Internal;
 using UnityEngine;
+using static Unity.VisualScripting.Member;
 using static UnityEngine.Rendering.DebugUI;
 
 public class Stat
@@ -18,9 +20,9 @@ public class Stat
         modifiers.Add(modifier);
         Recalculate();
     }
-    public void AddModifier(Guid id, ModifierType type, float value, object source)
+    public void AddModifier(ISource source, Guid id, ModifierType type, float value)
     {
-        var modifier = new StatModifier(id, type, value, source);
+        var modifier = new StatModifier(source, id, type, value);
         modifiers.Add(modifier);
         Recalculate();
     }
@@ -28,7 +30,7 @@ public class Stat
     {
         if (modifiers.Remove(modifier)) Recalculate();
     }
-    public void RemoveAllFromSource(object source)
+    public void RemoveAllFromSource(ISource source)
     {
         if (modifiers.RemoveAll(m => m.Source.Equals(source)) > 0) Recalculate();
     }

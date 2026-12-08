@@ -2,13 +2,14 @@ using System;
 
 public class StatModifier
 {
-    public Guid Id;
-    public ModifierType Type;
-    public float Value;
+    public ISource Source { get; }
 
-    public object Source;
+    public Guid Id { get; }
+    public ModifierType Type { get; }
+    public float Value { get; }
 
-    public StatModifier(Guid id, ModifierType type, float value, object source)
+
+    public StatModifier(ISource source, Guid id, ModifierType type, float value)
     {
         Id = id;
         Type = type;
